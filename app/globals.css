@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at top left, rgba(0, 113, 227, 0.08), transparent 24%),
+    radial-gradient(circle at 92% 9%, rgba(110, 110, 115, 0.1), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, #f7f7f9 42%, #f1f2f6 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+* {
+  border-color: rgba(29, 29, 31, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.18);
+}
+
+.display-font {
+  font-family: var(--font-display), sans-serif;
+}
+
+.grain-panel {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(246, 247, 251, 0.92)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.7), transparent 46%);
+  backdrop-filter: blur(18px);
+}
+
+.section-card {
+  @apply rounded-[1.9rem] border border-white/80 bg-white shadow-panel backdrop-blur-xl;
+}
+
+.editorial-panel {
+  @apply rounded-[2.2rem] border border-white/80 bg-white shadow-panel backdrop-blur-2xl;
+}
+
+.soft-pill {
+  @apply inline-flex items-center rounded-full border border-night/10 bg-white px-3 py-1.5 text-[11px] uppercase tracking-[0.28em] text-slate;
+}
+
+.ink-button {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-night px-4 py-2.5 text-[13px] font-semibold tracking-[-0.01em] text-white shadow-ink transition duration-200 hover:bg-black active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-night focus-visible:ring-offset-2 focus-visible:ring-offset-shell touch-manipulation;
+}
+
+.ghost-button {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-night/10 bg-white/90 px-4 py-2.5 text-[13px] font-semibold tracking-[-0.01em] text-night transition duration-200 hover:border-night/20 hover:bg-white active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-night focus-visible:ring-offset-2 focus-visible:ring-offset-shell touch-manipulation;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 10px 24px rgba(29, 29, 31, 0.04);
+}
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-night focus-visible:ring-offset-2 focus-visible:ring-offset-shell;
+}
+
+.tooltip-anchor {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tooltip-anchor::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%) translateY(4px);
+    min-width: max-content;
+    max-width: 180px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(29, 29, 31, 0.92);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 14px 28px rgba(29, 29, 31, 0.18);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+    z-index: 30;
+  }
+
+  .tooltip-anchor:hover::after,
+  .tooltip-anchor:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.story-grid {
+  background-image:
+    linear-gradient(rgba(19, 33, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 33, 44, 0.04) 1px, transparent 1px);
+  background-position: center;
+  background-size: 28px 28px;
+}
+
+.hairline {
+  background: linear-gradient(90deg, rgba(19, 33, 44, 0.14), rgba(19, 33, 44, 0));
+  height: 1px;
+}
+
+.depth-card {
+  box-shadow:
+    0 18px 28px rgba(29, 29, 31, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.stage-camera {
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms ease;
+  transform-origin: center 56%;
+}
+
+.stage-float {
+  animation: stage-float 7s ease-in-out infinite;
+}
+
+@keyframes stage-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.stage-layer-enter {
+  animation: stage-layer-enter 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stage-layer-enter {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.stage-active-focus {
+  animation:
+    stage-float 7s ease-in-out infinite,
+    stage-active-pulse 2400ms ease-in-out infinite;
+}
+
+@keyframes stage-active-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: saturate(0.95) contrast(1.03);
+  }
+
+  50% {
+    transform: scale(1.018);
+    filter: saturate(1.02) contrast(1.07);
+  }
+}
+
+.hotspot-active-glow {
+  animation: hotspot-active-glow 1900ms ease-in-out infinite;
+}
+
+@keyframes hotspot-active-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(0, 113, 227, 0.16),
+      0 12px 24px rgba(29, 29, 31, 0.06);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(0, 113, 227, 0.24),
+      0 18px 34px rgba(29, 29, 31, 0.08),
+      0 0 0 14px rgba(0, 113, 227, 0.06);
+  }
+}
+
+.editor-surface-enter {
+  animation: editor-surface-enter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes editor-surface-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0) scale(0.98);
+    filter: blur(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .stage-float {
+    animation: none;
+  }
+
+  .stage-layer-enter,
+  .stage-active-focus,
+  .hotspot-active-glow,
+  .editor-surface-enter {
+    animation: none;
+  }
+
+  .stage-camera {
+    transition: none;
+  }
+}
